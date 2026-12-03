@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render screenshots, og.png, and a short demo gif for useless-charts."""
+"""Render screenshots, og.png, and a short demo gif for ad-is-svg."""
 
 from __future__ import annotations
 
