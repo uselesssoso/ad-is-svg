@@ -17,6 +17,14 @@
 }
 
 @font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/anton-regular.woff") format("woff");
+}
+
+@font-face {
   font-family: "Courier Prime";
   font-style: italic;
   font-weight: 400;
@@ -281,7 +289,7 @@ h1 {
   height: auto;
   max-height: 100%;
   max-width: 100%;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .chart svg .is-hot,
@@ -335,3 +343,137 @@ h1 {
 
   .tagline { width: 100%; }
 }
+
+/* ================= FX layer (see fx.js) =================
+   Restrained: one ember accent (the existing stamp red, warmed toward amber),
+   only visible while something is happening. */
+
+.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes beam-spin { to { --beam: 360deg; } }
+
+.pane-chart {
+  position: relative;
+  isolation: isolate;
+  --ember: #ff7a3d;
+  --ember-deep: #c43c2a;
+}
+
+/* crisp 2px ring + soft inner edge glow, both masked from one conic gradient */
+.pane-chart::before,
+.pane-chart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: conic-gradient(from var(--beam),
+    transparent 0deg 215deg,
+    rgba(196, 60, 42, 0.0) 225deg,
+    var(--ember-deep) 285deg,
+    var(--ember) 335deg,
+    #ffe2b8 358deg,
+    transparent 360deg);
+}
+.pane-chart::before {
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pane-chart::after {
+  filter: blur(6px);
+  mask-image:
+    linear-gradient(to right, #000 0, transparent 26px),
+    linear-gradient(to left, #000 0, transparent 26px),
+    linear-gradient(to bottom, #000 0, transparent 26px),
+    linear-gradient(to top, #000 0, transparent 26px);
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0, transparent 26px),
+    linear-gradient(to left, #000 0, transparent 26px),
+    linear-gradient(to bottom, #000 0, transparent 26px),
+    linear-gradient(to top, #000 0, transparent 26px);
+  mix-blend-mode: multiply;
+}
+.pane-chart.is-beam::before { opacity: 1; animation: beam-spin 2.2s linear infinite; }
+.pane-chart.is-beam::after { opacity: 0.4; animation: beam-spin 2.2s linear infinite; }
+.pane-chart.is-dragging::before { opacity: 1; animation: beam-spin 1.4s linear infinite; }
+.pane-chart.is-dragging::after { opacity: 0.8; animation: beam-spin 1.4s linear infinite; }
+
+/* linked element: breathing ember glow + warm outline */
+@keyframes lit-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 122, 61, 0)); outline-color: var(--stamp); }
+  50% { filter: drop-shadow(0 0 7px rgba(255, 122, 61, 0.75)); outline-color: #ff7a3d; }
+}
+.chart svg .is-hot,
+.chart svg .is-lit {
+  animation: lit-glow 1.8s ease-in-out infinite;
+}
+.pane-chart.is-dragging .chart svg .is-lit {
+  animation: none;
+  filter: drop-shadow(0 0 11px rgba(255, 122, 61, 0.95));
+  outline-color: #ff7a3d;
+}
+
+/* code side: highlighted band gets a slow light sweep */
+@keyframes band-sweep {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+.lit-band {
+  background:
+    linear-gradient(100deg, transparent 38%, rgba(255, 150, 90, 0.34) 50%, transparent 62%) 160% 0 / 220% 100% no-repeat,
+    var(--lit);
+  animation: band-sweep 2.6s ease-in-out infinite;
+}
+
+/* streaming edge */
+.stream-fade { color: var(--val); }
+.stream-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: #ff7a3d;
+  box-shadow: 0 0 10px 1px rgba(255, 122, 61, 0.85);
+  animation: caret-pulse 0.9s ease-in-out infinite;
+}
+@keyframes caret-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* glitch state: signal-lost scanlines over the last good render */
+.chart { position: relative; will-change: auto; }
+.chart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: repeating-linear-gradient(0deg, rgba(26, 20, 15, 0.16) 0 1px, transparent 1px 3px);
+}
+.pane-chart.is-glitch .chart::after { opacity: 1; }
+.pane-chart.is-glitch .chart svg { opacity: 0.7; transition: opacity 0.3s ease; }
+.chart svg { transition: opacity 0.3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pane-chart.is-beam::before,
+  .pane-chart.is-beam::after,
+  .pane-chart.is-dragging::before,
+  .pane-chart.is-dragging::after,
+  .chart svg .is-hot,
+  .chart svg .is-lit,
+  .lit-band,
+  .stream-caret { animation: none; }
+  .lit-band { background: var(--lit); }
+}
+
+.tab-sep { color: var(--muted); opacity: 0.5; padding: 0 0.15rem; align-self: center; }
+.text-btn[hidden] { display: none; }
+.text-btn:disabled { opacity: 0.5; cursor: progress; }

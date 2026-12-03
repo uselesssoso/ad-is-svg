@@ -210,5 +210,7 @@
     }
   ];
 
-  global.USELESS_STARTERS = starters;
+  var ads = global.USELESS_ADS || [];
+  starters.forEach(function (s) { s.group = "charts"; });
+  global.USELESS_STARTERS = ads.concat(starters);
 })(this);

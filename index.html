@@ -3,26 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>useless-charts — The chart is the SVG</title>
-  <meta name="description" content="Edit the SVG on the left, see the chart on the right. Click a bar to find it in the code. Nothing leaves the tab.">
+  <title>useless-charts — The picture is the SVG</title>
+  <meta name="description" content="Edit the SVG on the left, see the picture on the right. A poster, a banner, a chart. Click an element to find it in the code. Nothing leaves the tab.">
   <meta name="theme-color" content="#241e1a">
   <link rel="canonical" href="https://uselesssoso.github.io/useless-charts/">
   <meta property="og:title" content="useless-charts">
-  <meta property="og:description" content="The chart is the SVG. Edit the code, see the picture, click a bar to find its lines.">
+  <meta property="og:description" content="The picture is the SVG. Edit the code, see the poster, the banner, or the chart.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://uselesssoso.github.io/useless-charts/">
   <meta property="og:image" content="https://uselesssoso.github.io/useless-charts/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A two-pane editor: SVG code on the left, the rendered chart on the right.">
+  <meta property="og:image:alt" content="A two-pane editor: SVG code on the left, the rendered picture on the right.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="useless-charts">
-  <meta name="twitter:description" content="The chart is the SVG. Edit the code, see the picture.">
+  <meta name="twitter:description" content="The picture is the SVG. Edit the code, see the picture.">
   <meta name="twitter:image" content="https://uselesssoso.github.io/useless-charts/og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="uc-glitch" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence id="uc-glitch-turb" type="fractalNoise" baseFrequency="0.002 0.35" numOctaves="1" seed="3" result="n"/>
+        <feDisplacementMap id="uc-glitch-disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
+        <feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0"/>
+        <feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
+        <feOffset id="uc-glitch-r" in="r0" dx="0" dy="0" result="r1"/>
+        <feOffset id="uc-glitch-b" in="b0" dx="0" dy="0" result="b1"/>
+        <feBlend in="r1" in2="g0" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="b1" mode="screen"/>
+      </filter>
+    </defs>
+  </svg>
   <header class="head">
     <div class="brand">
       <svg class="mark" viewBox="0 0 40 26" width="40" height="26" aria-hidden="true" focusable="false">
@@ -36,15 +51,16 @@
       </svg>
       <h1>useless-charts</h1>
     </div>
-    <p class="tagline">The chart is the SVG.</p>
+    <p class="tagline">The picture is the SVG.</p>
   </header>
 
   <div class="toolbar">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Starter charts"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Starter templates"></div>
     <div class="actions">
       <button type="button" class="text-btn" id="copy">Copy SVG</button>
       <button type="button" class="text-btn" id="download-svg">Download SVG</button>
       <button type="button" class="text-btn" id="download-png">Download PNG</button>
+      <button type="button" class="text-btn" id="download-gif" hidden>Download GIF</button>
       <button type="button" class="text-btn" id="copy-link">Copy link</button>
       <button type="button" class="text-btn" id="reset">Reset</button>
     </div>
@@ -58,16 +74,20 @@
       </div>
       <p class="status" id="status" role="status"></p>
     </section>
-    <section class="pane pane-chart" aria-label="Rendered chart">
+    <section class="pane pane-chart" id="pane-chart" aria-label="Rendered picture">
       <div class="chart" id="chart"></div>
     </section>
   </main>
 
   <footer class="foot">
-    made by <a href="https://x.com/uselesssoso" rel="noopener noreferrer">@uselesssoso</a>
+    made by <a href="https://github.com/uselesssoso" rel="noopener noreferrer">@uselesssoso</a>
   </footer>
 
+  <script src="ads.js"></script>
   <script src="starters.js"></script>
+  <script src="fonts-data.js"></script>
+  <script src="gif.js"></script>
+  <script src="fx.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

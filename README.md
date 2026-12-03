@@ -1,24 +1,24 @@
 # useless-charts
 
-The chart is the SVG.
+The picture is the SVG.
 
-![SVG code on the left, the rendered chart on the right](assets/screenshot.png)
+![SVG code on the left, a rendered poster on the right](assets/screenshot.png)
 
-![Edit a number, click a bar, see the matching lines](assets/demo.gif)
+![Switch a template, edit a word, see the picture follow](assets/demo.gif)
 
-A small two-pane page: the actual SVG on the left, the picture on the right, live-linked both ways. Change a number, a color, or a label in the code and the chart follows. Click a bar, a slice, or a point and the matching lines in the code light up. Hover in the code and the element in the chart lights up. Drag a bar or a point if you want; the code updates.
+A small two-pane page: the actual SVG on the left, the picture on the right, live-linked both ways. The starters are ad creatives — a landscape post, a square poster, a web banner, a quote card, a product feature, an animated ad — and a few charts if you still want one. Change a word, a color, or a number in the code and the picture follows. Click an element and the matching lines light up. Drag a bar, a button, or a line of type if you want; the code updates.
 
-There is no chart library and no build step. The starters are ordinary, readable SVG. Copy or download the file, or a PNG. A share link can hold the SVG in the URL hash (deflated). Everything runs in the tab.
+There is no library and no build step. The starters are ordinary, readable SVG. Copy or download the file, or a PNG at the template’s real size. An animated starter can be saved as a GIF. A share link can hold the SVG in the URL hash (deflated). Everything runs in the tab.
 
 Part of the useless things, with [fortune-japan](https://github.com/uselesssoso/fortune-japan), [excuse-generator](https://github.com/uselesssoso/excuse-generator), and [look-busy](https://github.com/uselesssoso/look-busy).
 
 ## How to use
 
-1. Open the page. You get a bar chart, in SVG, already in the editor.
-2. Edit the code. The chart updates as you type. Invalid SVG keeps the last good picture and shows a short error.
-3. Switch to a line, a donut, or a small diagram from the tabs. Reset restores the current starter.
-4. Click an element in the chart to find it in the code. Hover a line of code to see it in the chart.
-5. Copy SVG, download SVG or PNG, or copy a link.
+1. Open the page. You get a landscape post, in SVG, already in the editor.
+2. Edit the code. The picture updates as you type. Invalid SVG keeps the last good picture, glitches briefly, and shows a short error.
+3. Switch templates from the tabs. Ads first, then charts. Reset restores the current starter.
+4. Click an element in the picture to find it in the code. Hover a line of code to see it in the picture.
+5. Copy SVG, download SVG or PNG, or copy a link. If the SVG moves, download a GIF.
 
 ## Run locally
 
@@ -40,6 +40,6 @@ Served by GitHub Pages straight from `main`. No build step, no backend, no track
 
 [MIT](LICENSE) © uselesssoso
 
-Courier Prime is included under the [SIL Open Font License](fonts/OFL.txt).
+Courier Prime is included under the [SIL Open Font License](fonts/OFL.txt). Anton is included under the [SIL Open Font License](fonts/anton-OFL.txt).
 
 Made by [@uselesssoso](https://github.com/uselesssoso)
