@@ -1,4 +1,4 @@
-# useless-charts
+# ad-is-svg
 
 The picture is the SVG.
 
@@ -32,7 +32,7 @@ Then visit `http://localhost:4173`.
 
 ## Live
 
-<https://uselesssoso.github.io/useless-charts/>
+<https://uselesssoso.github.io/ad-is-svg/>
 
 Served by GitHub Pages straight from `main`. No build step, no backend, no tracking.
 

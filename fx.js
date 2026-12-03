@@ -1,4 +1,4 @@
-/* useless-charts FX — motion layer. Vanilla, no libraries.
+/* ad-is-svg FX — motion layer. Vanilla, no libraries.
    Techniques (all rewritten from scratch, see CREDITS-FX.md):
    - closed-form damped spring (settles with slight overshoot)
    - FLIP-style "first / last / play" morph between two SVG renders

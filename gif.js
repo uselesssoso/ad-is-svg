@@ -1,4 +1,4 @@
-/* Tiny GIF89a encoder (written for useless-charts; no libraries).
+/* Tiny GIF89a encoder (written for ad-is-svg; no libraries).
    UCGif.encode(frames, w, h, delayCs) -> Uint8Array.  frames: ImageData[].
    One shared 256-colour palette built from a 5-bit-per-channel histogram,
    nearest-colour mapping (cached), LZW with variable code size. */

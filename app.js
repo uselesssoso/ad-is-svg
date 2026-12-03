@@ -1,4 +1,4 @@
-/* useless-charts v4 — the chart is the SVG. */
+/* ad-is-svg v4 — the chart is the SVG. */
 (function () {
   "use strict";
 
